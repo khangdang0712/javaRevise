@@ -1,0 +1,26 @@
+/* hình minh họa và ví dụ đời thường */
+.fig{margin:0;display:grid;gap:6px}
+.fig-scroll{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+.fig svg{display:block;width:100%;min-width:470px;height:auto}
+.fig text{font-family:var(--f-body);font-size:13px;fill:var(--ink)}
+.fig text.m{fill:var(--muted);font-size:11.5px}
+.fig text.b{font-weight:700}
+.fig text.r{fill:var(--bad)} .fig text.g{fill:var(--good)} .fig text.c{fill:var(--java)} .fig text.s{fill:var(--spring)}
+.fig text.sm{font-size:12px}
+.fig text.mono{font-family:var(--f-mono);font-size:12px}
+.fig figcaption{font-size:.84rem;color:var(--muted)}
+.dx-box{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}
+.dx-soft{fill:var(--sunk);stroke:var(--line);stroke-width:1.2}
+.dx-java{fill:var(--java-soft);stroke:var(--java);stroke-width:1.2}
+.dx-sp{fill:var(--spring-soft);stroke:var(--spring);stroke-width:1.2}
+.dx-good{fill:var(--good-soft);stroke:var(--good);stroke-width:1.2}
+.dx-bad{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2}
+.dx-dash{stroke-dasharray:5 4}
+.dx-node{fill:var(--surface);stroke:var(--java);stroke-width:1.4}
+.dx-line{stroke:var(--muted);stroke-width:1.5;fill:none}
+.dx-line.bad{stroke:var(--bad)} .dx-line.good{stroke:var(--good)} .dx-line.acc{stroke:var(--java)} .dx-line.dash{stroke-dasharray:5 4}
+.analogy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--spring-soft);border-radius:8px;padding:12px 14px}
+.analogy .ic{width:28px;height:28px;border-radius:50%;background:var(--spring);display:grid;place-items:center}
+.analogy .ic svg{width:16px;height:16px;stroke:var(--surface);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.analogy .label{color:var(--spring);margin-bottom:2px}
+.analogy p{margin:0;max-width:66ch}

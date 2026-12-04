@@ -1,0 +1,8 @@
+/* Câu hỏi phỏng vấn (flashcard) */
+.card{display:grid;gap:14px}
+.card .q{font-size:1.15rem;font-weight:700;line-height:1.45}
+.card ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.card .follow{font-size:.88rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.card .follow b{color:var(--ink)}
+.mark{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.mark.ok{color:var(--good)} .mark.review{color:var(--java)}

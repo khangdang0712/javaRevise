@@ -1,0 +1,11 @@
+/* Tiến độ */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.tile .n{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.tile .l{font-size:.78rem;color:var(--muted)}
+.hist{display:grid;gap:0}
+.hrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.88rem;align-items:center}
+.hrow .d{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.hrow .s{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:600}
+.empty{color:var(--muted);text-align:center;padding:28px 12px}
+.tips{margin:0;padding-left:18px;display:grid;gap:4px;color:var(--muted);font-size:.9rem}

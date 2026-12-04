@@ -1,0 +1,23 @@
+/* Màu sắc và font: định nghĩa một lần, dùng cho cả giao diện sáng và tối */
+/* Layout: một cột hẹp như trang đề thi; tab trên cùng, nội dung chính là thẻ câu hỏi; code hiển thị như trong IDE */
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --sunk:#E9EDF3; --ink:#152033; --muted:#5A667A; --line:#D7DEE8;
+  --java:#C8470E; --java-soft:#FBE9DF; --spring:#2F7A3B; --spring-soft:#E2F1E2;
+  --good:#23794A; --good-soft:#E0F2E7; --bad:#B8322A; --bad-soft:#FBE4E1;
+  --code-bg:#1B2433; --code-fg:#E3E9F2;
+  --f-body:"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E131B; --surface:#161D28; --sunk:#1D2633; --ink:#E5EAF1; --muted:#97A3B5; --line:#2A3544;
+  --java:#FF8A4C; --java-soft:#3A2418; --spring:#7CC985; --spring-soft:#1B3020;
+  --good:#5FCB8A; --good-soft:#163024; --bad:#FF7468; --bad-soft:#3A1A19;
+  --code-bg:#0A0F16; --code-fg:#DCE3EE; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0E131B; --surface:#161D28; --sunk:#1D2633; --ink:#E5EAF1; --muted:#97A3B5; --line:#2A3544;
+  --java:#FF8A4C; --java-soft:#3A2418; --spring:#7CC985; --spring-soft:#1B3020;
+  --good:#5FCB8A; --good-soft:#163024; --bad:#FF7468; --bad-soft:#3A1A19;
+  --code-bg:#0A0F16; --code-fg:#DCE3EE; color-scheme:dark;
+}

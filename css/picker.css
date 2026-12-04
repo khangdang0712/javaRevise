@@ -1,0 +1,14 @@
+/* chọn nhóm khi làm bài, danh sách tổng hợp */
+.lpick{display:grid;gap:12px}
+.lg{display:grid;gap:6px}
+.lg .gname{justify-self:start;background:none;border:0;padding:0;font-size:.8rem;font-weight:700;color:var(--ink);display:inline-flex;gap:6px;align-items:center}
+.lg .gname[aria-pressed="true"]{color:var(--java)}
+.seg button .n{font-family:var(--f-mono);font-size:.72rem;opacity:.7;margin-left:6px}
+.ghead{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.ghead h3{font-size:.95rem}
+.ghead .hint{font-size:.8rem}
+.qlist{display:grid;gap:8px}
+.qitem{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.qitem summary{font-weight:600;line-height:1.5}
+.qitem .c{color:var(--good);font-weight:600}
+select.sel{font:inherit;font-size:.88rem;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);max-width:100%}

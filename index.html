@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn tập Java</title>
+<meta name="description" content="Ôn tập Java Core và Spring Boot cho phỏng vấn: bài học có sơ đồ, trắc nghiệm có giải thích, câu hỏi tự luận.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/quiz.css">
+<link rel="stylesheet" href="css/interview.css">
+<link rel="stylesheet" href="css/progress.css">
+<link rel="stylesheet" href="css/learn.css">
+<link rel="stylesheet" href="css/figures.css">
+<link rel="stylesheet" href="css/picker.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><b>Java Core</b> · <i>Spring Boot</i> · luyện phỏng vấn</div>
+    <h1>Ôn tập Java</h1>
+    <p>Trắc nghiệm có giải thích, kèm bộ câu hỏi tự luận hay gặp khi phỏng vấn. Tiến độ được lưu trong trình duyệt này.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-learn" data-tab="learn" aria-selected="true">Kiến thức<span class="count" id="cnt-learn"></span></button>
+    <button role="tab" id="tab-quiz" data-tab="quiz" aria-selected="false">Trắc nghiệm<span class="count" id="cnt-quiz"></span></button>
+    <button role="tab" id="tab-cards" data-tab="cards" aria-selected="false">Câu hỏi phỏng vấn<span class="count" id="cnt-cards"></span></button>
+    <button role="tab" id="tab-progress" data-tab="progress" aria-selected="false">Tiến độ</button>
+  </nav>
+
+  <!-- LEARN -->
+  <section id="v-learn" class="stack"></section>
+  <section id="v-lesson" class="stack" hidden></section>
+
+  <!-- QUIZ: setup -->
+  <section id="v-setup" class="stack" hidden>
+    <div class="panel stack">
+      <div>
+        <div class="label">Chủ đề</div>
+        <div class="seg" data-k="topic">
+          <button data-v="all">Tất cả</button>
+          <button data-v="java">Java Core</button>
+          <button data-v="spring">Spring Boot</button>
+          <button data-v="weak" id="seg-weak">Câu đã sai</button>
+        </div>
+      </div>
+      <div>
+        <div class="row" style="gap:8px;margin-bottom:6px"><div class="label" style="margin:0">Nhóm kiến thức</div><span class="spacer"></span><button class="linkbtn" id="les-clear">Lấy tất cả</button></div>
+        <p class="hint" style="margin:0 0 10px">Bấm tên nhóm để chọn cả nhóm, bấm từng bài để chọn riêng. Không chọn gì là lấy tất cả.</p>
+        <div id="les-pick" class="lpick"></div>
+      </div>
+      <div>
+        <div class="label">Độ khó</div>
+        <div class="seg" data-k="level">
+          <button data-v="0">Mọi mức</button>
+          <button data-v="1">Cơ bản</button>
+          <button data-v="2">Trung cấp</button>
+          <button data-v="3">Nâng cao</button>
+        </div>
+      </div>
+      <div>
+        <div class="label">Số câu</div>
+        <div class="seg" data-k="count">
+          <button data-v="10">10</button>
+          <button data-v="20">20</button>
+          <button data-v="30">30</button>
+          <button data-v="999">Tất cả</button>
+        </div>
+      </div>
+      <div>
+        <div class="label">Chế độ</div>
+        <div class="seg" data-k="mode">
+          <button data-v="practice">Luyện tập: xem đáp án ngay</button>
+          <button data-v="exam">Thi thử: chấm điểm cuối bài</button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="hint" id="pool-info"></span>
+        <span class="spacer"></span>
+        <button class="btn primary" id="btn-start">Bắt đầu</button>
+      </div>
+    </div>
+    <div class="stack" style="gap:8px">
+      <h2>Mẹo khi trả lời phỏng vấn</h2>
+      <ul class="tips">
+        <li>Chưa chắc phần nào thì đọc tab Kiến thức trước. Ở chế độ Luyện tập, trả lời sai sẽ hiện ngay phần kiến thức liên quan.</li>
+        <li>Trả lời theo khung: định nghĩa ngắn gọn, cơ chế bên dưới, ví dụ thực tế bạn từng gặp.</li>
+        <li>Với câu đọc code, đọc to từng bước bạn suy luận. Người phỏng vấn chấm cách nghĩ nhiều hơn đáp án.</li>
+        <li>Không biết thì nói rõ, rồi nêu cách bạn sẽ kiểm chứng (đọc doc, viết test nhỏ, xem source).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- QUIZ: question -->
+  <section id="v-quiz" class="stack" hidden>
+    <div class="row">
+      <span class="qmeta"><span class="num" id="q-num"></span></span>
+      <span class="spacer"></span>
+      <span class="timer" id="q-timer"></span>
+      <button class="btn ghost" id="btn-quit">Thoát</button>
+    </div>
+    <div class="progress"><div id="q-prog"></div></div>
+    <div class="panel stack" id="q-body"></div>
+    <div class="row">
+      <button class="btn" id="btn-prev">Câu trước</button>
+      <span class="spacer"></span>
+      <span class="hint" style="font-size:.78rem"><kbd>1</kbd>–<kbd>4</kbd> chọn · <kbd>Enter</kbd> tiếp</span>
+      <button class="btn primary" id="btn-next">Câu tiếp</button>
+    </div>
+  </section>
+
+  <!-- QUIZ: result -->
+  <section id="v-result" class="stack" hidden></section>
+
+  <!-- CARDS -->
+  <section id="v-cards" class="stack" hidden>
+    <div class="row">
+      <select class="sel" id="card-group" aria-label="Lọc theo nhóm kiến thức"></select>
+      <div class="seg" id="card-filter">
+        <button data-v="all">Tất cả</button>
+        <button data-v="java">Java Core</button>
+        <button data-v="spring">Spring Boot</button>
+        <button data-v="review">Cần ôn lại</button>
+      </div>
+    </div>
+    <div class="panel card" id="card-body"></div>
+    <div class="row">
+      <button class="btn" id="card-prev">Câu trước</button>
+      <span class="spacer"></span>
+      <span class="hint" id="card-pos"></span>
+      <span class="spacer"></span>
+      <button class="btn" id="card-next">Câu sau</button>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="v-progress" class="stack" hidden></section>
+</div>
+
+<button class="totop" id="totop" type="button" hidden>↑ Lên đầu</button>
+
+<script src="js/data/questions.js"></script>
+<script src="js/data/lessons.js"></script>
+<script src="js/data/cards.js"></script>
+<script src="js/data/analogies.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

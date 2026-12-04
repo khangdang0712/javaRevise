@@ -1,0 +1,8 @@
+/* Điều chỉnh cho màn hình hẹp và người dùng giảm chuyển động */
+@media (max-width:520px){
+  .tiles{grid-template-columns:1fr 1fr 1fr}
+  .tile .n{font-size:1.25rem}
+  .bar{grid-template-columns:90px 1fr 44px}
+  .panel{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
